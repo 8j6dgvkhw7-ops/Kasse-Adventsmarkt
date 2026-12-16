@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Glühwein-Kasse</title>
+<meta name="claude:search" content="Eine Kassen-App für einen Glühweinstand mit fünf großen Knöpfen: Glühwein, Glühwein Amaretto, Kinderpunsch, Glaspfand und Pfandrückgabe. Jeder Knopf zeigt, wie oft er gedrückt wurde, oben steht groß der Endbetrag. Beim gegebenen Geld gibt es Schnellknöpfe, ein Eingabefeld und eine Auswahlliste bis 100 Euro, daraus wird das Rückgeld berechnet. Dunkles Weinrot mit Gold, passt auf einen iPhone-Bildschirm, ähnlich einem einfachen Touch-Kassensystem.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kasse">
+<meta name="theme-color" content="#3a0d16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0810;--wine:#7a1528;--gold:#f2b84b;--ink:#fff6ea;--mut:#e9c9b8;--pf:#1f4a5a;--pf2:#163844;--btn:#3d1019;--line:#5a1a27}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.3 Barlow,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px)}
+</style>
+</head>
+<body>
+<div id="nojs" style="position:fixed;inset:0;z-index:9;background:rgba(20,4,10,.94);display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font:600 19px/1.4 system-ui,sans-serif;color:#fff6ea"><div><div style="font-size:26px;color:#f2b84b;margin-bottom:12px">Bitte im Browser öffnen</div>Diese Vorschau führt die Kasse nicht aus.<br><br><b>iPhone:</b> Link in Safari öffnen.<br><b>Android:</b> Datei in Chrome öffnen.<br><br>Danach „Zum Home-Bildschirm“ – fertig.</div></div>
+<div class="app">
+
+<style>
+.disp{background:#14040a;border-radius:20px;padding:10px 16px 12px;border:1px solid #4d1422}
+.disp .lb{font-size:15px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.disp .tot{font:700 clamp(50px,16vw,80px)/1 "Barlow Condensed",sans-serif;color:var(--gold);text-align:right;margin-top:2px;font-variant-numeric:tabular-nums}
+.disp .tot.neg{color:#8fd6e8}
+.disp .chg{min-height:24px;text-align:right;font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.disp .chg.bad{color:#ff8a7a}
+</style>
+<section class="disp" aria-live="polite">
+  <div class="lb"><span id="lbl">Zu zahlen</span><span id="cnt">0 Positionen</span></div>
+  <div class="tot" id="tot">0,00 €</div>
+  <div class="chg" id="chg"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:10px}
+.g5{grid-column:1/-1;background:linear-gradient(160deg,#c2552a,#9b3318)}
+.k{position:relative;border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:10px 8px;text-align:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:transform .06s}
+.k:active,.k.hit{transform:scale(.96);filter:brightness(1.2)}
+.k .n{font:700 clamp(22px,6.8vw,32px)/1.02 "Barlow Condensed",sans-serif}
+.k .p{font:600 clamp(19px,5.6vw,24px)/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.k .c{min-width:40px;height:30px;padding:0 10px;border-radius:15px;margin-bottom:2px;background:var(--gold);color:#2a0810;font:700 22px/30px "Barlow Condensed",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.k .c.z{background:rgba(255,255,255,.12);color:rgba(255,255,255,.55)}
+.k .s{display:none}
+.g1{background:var(--wine)}.g2{background:linear-gradient(160deg,#9a3a1a,#6e1a12)}
+.g3{background:var(--pf)}.g4{background:var(--pf2);border:2px dashed #5fa7bb}
+.g4 .p{color:#8fd6e8}.g4 .c:not(.z){background:#8fd6e8}
+</style>
+<section class="grid" id="grid"><button class="k g1" data-id="gw"><span class="c z" id="c-gw">0×</span><span class="n">Glühwein</span><span class="p">3,50 €</span><span class="s" id="s-gw"></span></button><button class="k g2" data-id="am"><span class="c z" id="c-am">0×</span><span class="n">Glühwein Amaretto</span><span class="p">4,00 €</span><span class="s" id="s-am"></span></button><button class="k g5" data-id="kp"><span class="c z" id="c-kp">0×</span><span class="n">Kinderpunsch</span><span class="p">2,00 €</span><span class="s" id="s-kp"></span></button><button class="k g3" data-id="pf"><span class="c z" id="c-pf">0×</span><span class="n">Glaspfand</span><span class="p">3,00 €</span><span class="s" id="s-pf"></span></button><button class="k g4" data-id="rg"><span class="c z" id="c-rg">0×</span><span class="n">Pfand&shy;rückgabe</span><span class="p">− 3,00 €</span><span class="s" id="s-rg"></span></button></section>
+
+<style>
+.giv{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:8px;align-items:center}
+.giv label{font-size:15px;color:var(--mut)}
+.inp{position:relative}
+.inp input{width:100%;height:48px;border-radius:14px;background:#14040a;border:1px solid var(--line);padding:0 34px 0 12px;font:700 24px "Barlow Condensed",sans-serif;text-align:right;user-select:text;-webkit-user-select:text}
+.inp input::placeholder{color:#8a5a64;font-weight:600}
+.inp::after{content:"€";position:absolute;right:12px;top:50%;transform:translateY(-50%);font:700 22px "Barlow Condensed",sans-serif;color:var(--mut)}
+.giv select{height:48px;width:100%;border-radius:14px;background:var(--btn);border:1px solid var(--line);padding:0 10px;font:700 20px "Barlow Condensed",sans-serif;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.quick button{height:46px;border-radius:14px;background:var(--btn);font:700 22px "Barlow Condensed",sans-serif;border:1px solid var(--line)}
+.on{background:var(--gold)!important;color:#2a0810!important;border-color:var(--gold)!important}
+</style>
+<section class="giv">
+  <label for="given">Gegeben</label>
+  <div class="inp"><input id="given" type="text" inputmode="decimal" placeholder="Betrag" autocomplete="off"></div>
+  <select id="sel" aria-label="Gegebenen Betrag auswählen"><option value="">Liste ▾</option><option value="500">5 €</option><option value="1000">10 €</option><option value="1500">15 €</option><option value="2000">20 €</option><option value="2500">25 €</option><option value="3000">30 €</option><option value="3500">35 €</option><option value="4000">40 €</option><option value="4500">45 €</option><option value="5000">50 €</option><option value="5500">55 €</option><option value="6000">60 €</option><option value="6500">65 €</option><option value="7000">70 €</option><option value="7500">75 €</option><option value="8000">80 €</option><option value="8500">85 €</option><option value="9000">90 €</option><option value="9500">95 €</option><option value="10000">100 €</option></select>
+</section>
+<section class="quick" id="quick"><button data-v="500">5 €</button><button data-v="1000">10 €</button><button data-v="2000">20 €</button><button data-v="5000">50 €</button></section>
+
+<style>
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.act button{height:54px;white-space:nowrap;border-radius:16px;font:700 22px "Barlow Condensed",sans-serif}
+#undo{background:var(--btn);border:1px solid var(--line)}
+#neu{background:var(--gold);color:#2a0810}
+</style>
+<section class="act">
+  <button id="undo">↶ Zurück</button>
+  <button id="neu">Neuer Kunde</button>
+</section>
+
+</div>
+<script>
+{
+const items=[
+  {id:'gw',n:'Glühwein',c:350,cls:'g1'},
+  {id:'am',n:'Glühwein Amaretto',c:400,cls:'g2'},
+  {id:'kp',n:'Kinderpunsch',c:200,cls:'g5'},
+  {id:'pf',n:'Glaspfand',c:300,cls:'g3'},
+  {id:'rg',n:'Pfand&shy;rückgabe',c:-300,cls:'g4'}
+];
+const $=id=>document.getElementById(id);
+const eur=c=>(c/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const num=c=>(c/100).toLocaleString('de-DE',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
+
+
+
+const opts=[];for(let v=5;v<=100;v+=5)opts.push(v);
+
+let log=[],given=0;
+
+function setGiven(c,src){
+  given=c>0?c:0;
+  if(src!=='inp')$('given').value=given?num(given):'';
+  if(src!=='sel')$('sel').value=opts.includes(given/100)?String(given):'';
+  render();
+}
+function render(){
+  const t=log.reduce((s,id)=>s+items.find(i=>i.id===id).c,0);
+  const tot=$('tot');
+  tot.textContent=eur(Math.abs(t));
+  tot.classList.toggle('neg',t<0);
+  $('lbl').textContent=t<0?'Kunde bekommt zurück':'Zu zahlen';
+  $('cnt').textContent=log.length+(log.length===1?' Position':' Positionen');
+  for(const i of items){
+    const n=log.filter(x=>x===i.id).length,c=$('c-'+i.id);
+    c.textContent=n+'×';c.classList.toggle('z',!n);
+    $('s-'+i.id).textContent=n?(i.c<0?'− ':'')+eur(Math.abs(i.c*n)):'';
+  }
+  for(const b of $('quick').children)b.classList.toggle('on',+b.dataset.v===given);
+  $('sel').classList.toggle('on',$('sel').value!=='');
+  const chg=$('chg');let s='',bad=false;
+  if(given&&t>0){const r=given-t;if(r>=0)s='Rückgeld: '+eur(r);else{s='Es fehlen noch '+eur(-r);bad=true}}
+  else if(given&&t<=0){s='Rückgeld: '+eur(given-t)}
+  chg.textContent=s;chg.classList.toggle('bad',bad);
+}
+function flash(el){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),90)}
+
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;log.push(b.dataset.id);flash(b);render()});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('given').blur();const v=+b.dataset.v;setGiven(given===v?0:v)});
+$('sel').addEventListener('change',e=>setGiven(+e.target.value||0,'sel'));
+$('given').addEventListener('input',e=>{
+  const s=e.target.value.replace(/[^\d,.]/g,'').replace('.',',');
+  if(s!==e.target.value)e.target.value=s;
+  const v=parseFloat(s.replace(',','.'));
+  setGiven(isFinite(v)?Math.round(v*100):0,'inp');
+});
+$('given').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('undo').addEventListener('click',()=>{log.pop();render()});
+$('neu').addEventListener('click',()=>{log=[];$('given').blur();setGiven(0)});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+$('nojs').remove();
+render();
+}
+</script>
+</body>
+</html>
