@@ -36,7 +36,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .hd .t1 span{color:var(--yel)}
 .hd .t2{font:400 32px/1 "Great Vibes",cursive;color:var(--lite);text-shadow:0 0 12px rgba(255,217,138,.6);margin-top:2px;white-space:nowrap}
 .lights{position:absolute;left:-12px;right:-12px;top:-10px;height:14px;background:radial-gradient(circle,#fff3c4 0 2px,rgba(255,210,120,.55) 3px,transparent 6px) 0 0/22px 14px repeat-x;animation:tw 2.4s ease-in-out infinite alternate;pointer-events:none}
-@media (max-height:720px){.hd img{width:44px;height:44px}.hd .t1{font-size:17px}.hd .t2{font-size:25px}.disp{padding:6px 14px 8px}.disp .tot{font-size:44px}.disp .chg{font-size:18px;min-height:20px}.app{gap:7px}.giv input,.giv select{height:42px}.quick button{height:40px}.act button{height:46px}}
 @keyframes tw{from{opacity:.55}to{opacity:1}}
 </style>
 <header class="hd">
@@ -48,15 +47,23 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <style>
 .disp{background:rgba(0,0,0,.55);border-radius:20px;padding:8px 16px 10px;border:1px solid #5a2a1a;box-shadow:0 0 0 1px rgba(240,138,28,.15),0 0 24px rgba(240,138,28,.12) inset}
 .disp .lb{font-size:15px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
-.disp .tot{font:700 clamp(46px,15vw,76px)/1 Fredoka,sans-serif;color:var(--yel);text-align:right;margin-top:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(247,198,36,.35)}
+.disp .tot{font:700 clamp(42px,13.5vw,70px)/1 Fredoka,sans-serif;color:var(--yel);text-align:right;margin-top:2px;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(247,198,36,.35)}
 .disp .tot.neg{color:#8fc3ff;text-shadow:none}
-.disp .chg{min-height:24px;text-align:right;font:600 21px/1.15 Fredoka,sans-serif}
+.disp .chg{min-height:24px;text-align:right;font:600 19px/1.15 Fredoka,sans-serif}
 .disp .chg.bad{color:#ff8a7a}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.ls{list-style:none;margin:4px 0 0;padding:0;font:500 15px/1.2 Fredoka,sans-serif;align-self:start}
+.ls li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls b{display:inline-block;min-width:2.1em;color:var(--yel);font-weight:700}
+.ls .ret{color:#9cc5ff}.ls .ret b{color:#9cc5ff}
+.ls .em{color:#8a6a64}
 </style>
 <section class="disp" aria-live="polite">
   <div class="lb"><span id="lbl">Zu zahlen</span><span id="cnt">0 Positionen</span></div>
-  <div class="tot" id="tot">0,00 €</div>
-  <div class="chg" id="chg"></div>
+  <div class="dg">
+    <ul class="ls" id="ls"><li class="em">Noch nichts gebucht</li></ul>
+    <div class="rt"><div class="tot" id="tot">0,00 €</div><div class="chg" id="chg"></div></div>
+  </div>
 </section>
 
 <style>
@@ -65,7 +72,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .k:active,.k.hit{transform:scale(.96);filter:brightness(1.2)}
 .k .n{font:600 clamp(20px,6.2vw,28px)/1.05 Fredoka,sans-serif}
 .k .p{font:600 clamp(18px,5.4vw,23px)/1 Fredoka,sans-serif;color:var(--yel)}
-.k .c{min-width:40px;height:30px;padding:0 10px;border-radius:15px;background:var(--yel);color:#2a0a0a;font:700 20px/30px Fredoka,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.k .c{min-width:54px;height:42px;padding:0 12px;border-radius:21px;background:var(--yel);color:#2a0a0a;font:700 30px/42px Fredoka,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .k .c.z{background:rgba(255,255,255,.14);color:rgba(255,255,255,.6);box-shadow:none}
 .k .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
 .g1{background:linear-gradient(165deg,#c81e24,#8c0f17)}
@@ -100,10 +107,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <section class="quick" id="quick"><button data-v="500">5 €</button><button data-v="1000">10 €</button><button data-v="2000">20 €</button><button data-v="5000">50 €</button></section>
 
 <style>
-.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
-.act button{height:52px;border-radius:16px;font:600 21px Fredoka,sans-serif;white-space:nowrap}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:10px}
+.act button{height:68px;border-radius:16px;font:600 21px Fredoka,sans-serif;white-space:nowrap}
 #undo{background:var(--btn);border:1px solid var(--line)}
-#neu{background:linear-gradient(165deg,#c81e24,#8c0f17);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+#neu{font-size:26px!important;background:linear-gradient(165deg,#c81e24,#8c0f17);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 </style>
 <section class="act">
   <button id="undo">↶ Zurück</button>
@@ -111,6 +118,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </section>
 
 </div>
+<style>
+@media (max-height:720px){.hd img{width:44px;height:44px}.hd .t1{font-size:17px}.hd .t2{font-size:25px}.disp{padding:6px 14px 8px}.disp .tot{font-size:44px}.disp .chg{font-size:18px;min-height:20px}.app{gap:7px}.giv input,.giv select{height:42px}.quick button{height:40px}.act button{height:58px}.k .c{height:32px;line-height:32px;font-size:23px;min-width:44px;padding:0 9px}.ls{font-size:13.5px;line-height:1.12}.k{padding:4px 6px;gap:1px}.k .n{font-size:18px;line-height:1}.k .p{font-size:17px}.k .r{gap:6px}.giv input,.giv select{height:40px}.quick button{height:38px}.disp .tot{font-size:42px}}
+</style>
 <script>
 {
 const items=[
@@ -138,6 +148,9 @@ function render(){
     const n=log.filter(x=>x===i.id).length,c=$('c-'+i.id);
     c.textContent=n+'×';c.classList.toggle('z',!n);
   }
+  const nm={gw:'Glühwein',am:'Amaretto',kp:'Kinderpunsch',pf:'Glaspfand',rg:'Pfand zurück'};
+  const rows=items.map(i=>[i,log.filter(x=>x===i.id).length]).filter(r=>r[1]);
+  $('ls').innerHTML=rows.length?rows.map(([i,n])=>`<li${i.c<0?' class="ret"':''}><b>${n}×</b> ${nm[i.id]}</li>`).join(''):'<li class="em">Noch nichts gebucht</li>';
   for(const b of $('quick').children)b.classList.toggle('on',+b.dataset.v===given);
   $('sel').classList.toggle('on',$('sel').value!=='');
   const chg=$('chg');let s='',bad=false;
